@@ -23,16 +23,15 @@ BACKUP_DIR=~/backups bash scripts/backup.sh ~/Documents
 sudo DRY_RUN=1 bash scripts/log-cleanup.sh
 ```
 
-Example health check output:
+Health check output from the EC2 test run:
 
 ```
-Health check on lab-ubuntu at 2026-12-29 16:39:14
-OK    load average 0.08
-OK    memory 31% used
-OK    disk / at 42%
-WARN  disk /var at 91%
+Health check on ip-172-31-19-137 at 2026-12-29 17:47:34
+OK    load average 0.65
+OK    memory 39% used
+OK    disk / at 44%
+OK    disk /boot at 14%
 OK    no failed services
-1 problem(s) found.
 ```
 
 ## SSH hardening, the safe way
@@ -51,4 +50,4 @@ All scripts pass [ShellCheck](https://www.shellcheck.net/). The health check and
 ## Status
 
 - [x] Scripts written and checked with ShellCheck
-- [ ] Run end to end on my Ubuntu VM, with screenshots in `docs/`
+- [x] Run end to end on a fresh Ubuntu 24.04 EC2 instance on 29 Dec 2026, including the SSH hardening (password login refused, key login works). Output in [docs/test-run.txt](docs/test-run.txt)
