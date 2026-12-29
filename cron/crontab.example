@@ -1,0 +1,5 @@
+# sudo crontab -e, then paste and adjust paths.
+# m  h  dom mon dow  command
+*/15 *  *   *   *    /opt/linux-admin-lab/scripts/health-check.sh >/dev/null || logger -t health-check "problems found, see /var/log/health-check.log"
+30   1  *   *   *    BACKUP_DIR=/var/backups/lab KEEP_DAYS=7 /opt/linux-admin-lab/scripts/backup.sh /etc /home >> /var/log/backup.log 2>&1
+0    3  *   *   0    /opt/linux-admin-lab/scripts/log-cleanup.sh >> /var/log/log-cleanup.log 2>&1
