@@ -1,0 +1,45 @@
+Linux admin lab, run on Ubuntu 24.04.5 LTS (EC2 t3.micro), 2026-12-29 17:47 UTC
+
+$ bash scripts/health-check.sh
+Health check on ip-172-31-19-137 at 2026-12-29 17:47:34
+OK    load average 0.65
+OK    memory 39% used
+OK    disk / at 44%
+OK    disk /sys/firmware/efi/efivars at 3%
+OK    disk /boot at 14%
+OK    disk /boot/efi at 6%
+OK    no failed services
+(exit code 0)
+
+$ BACKUP_DIR=~/backups KEEP_DAYS=7 bash scripts/backup.sh /etc/apt ~/linux-admin-lab
+Backing up: /etc/apt /home/ubuntu/linux-admin-lab
+Wrote /home/ubuntu/backups/ip-172-31-19-137_2026-12-29_174734.tar.gz (40K)
+Removed 0 backup(s) older than 7 days.
+
+$ sudo DRY_RUN=1 bash scripts/log-cleanup.sh
+/var/log is 17M
+Would delete 0 rotated log file(s) older than 14 days:
+
+Would shrink the journal to 200M
+
+$ sudo bash scripts/add-user.sh labuser /tmp/labuser.pub
+Done. labuser can log in with the key in /tmp/labuser.pub.
+700 labuser /home/labuser/.ssh
+600 labuser /home/labuser/.ssh/authorized_keys
+
+$ sudo bash scripts/harden-ssh.sh ubuntu
+SSH now accepts keys only, for ubuntu only.
+Keep this session open and test a new login from another terminal before you log out.
+
+$ sudo sshd -T (effective settings)
+maxauthtries 3
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+allowusers ubuntu
+
+$ ssh with password only (from another machine)
+ubuntu@18.206.173.129: Permission denied (publickey).
+$ ssh with the key
+key login OK as ubuntu
